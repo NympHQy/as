@@ -28,6 +28,21 @@ npm run dev          # tryb watch podczas pracy
 
 Potem **zacommituj `tailwind.css`** — Vercel nie buduje tego projektu.
 
+## Deploy na Vercel
+
+Wystarczy zaimportować repo — `vercel.json` ustawia wszystko sam:
+
+```json
+"buildCommand": ""      // pomija build (tailwind.css jest juz w repo)
+"outputDirectory": "."  // strona jest w katalogu glownym, nie w /public
+```
+
+Bez tych dwóch linii Vercel wykrywa skrypt `build` w `package.json`,
+uruchamia go, a potem szuka folderu `public` i przerywa deploy błędem
+*„No Output Directory named public found"*.
+
+Ustawienia w panelu Vercela zostaw domyślne — `vercel.json` ma pierwszeństwo.
+
 ## Struktura
 
 Wszystkie pliki leżą płasko w jednym folderze — bez podkatalogów.
