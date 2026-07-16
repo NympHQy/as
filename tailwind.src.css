@@ -1,0 +1,249 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ==========================================================================
+   Warstwa BASE – typografia, motyw, dostepnosc
+   ========================================================================== */
+@layer base {
+  :root {
+    --accent: #f97316;
+    --graphite: #22272c;
+    --ink: #141719;
+    --nav-h: 76px;
+  }
+
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    /* Kotwice nie chowaja sie pod sticky navbarem */
+    scroll-padding-top: calc(var(--nav-h) + 16px);
+  }
+
+  body {
+    @apply bg-white font-sans text-graphite-700 antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Blokada scrolla przy otwartym menu / lightboxie */
+  body.is-locked {
+    overflow: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display font-extrabold tracking-tightest text-graphite-950;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  /* Widoczny focus – wymog WCAG 2.4.7 */
+  :focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  ::selection {
+    @apply bg-accent text-white;
+  }
+
+  /* Szanujemy preferencje uzytkownika – wylaczamy ruch */
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* ==========================================================================
+   Warstwa COMPONENTS – powtarzalne klocki UI
+   ========================================================================== */
+@layer components {
+  /* ---- Przyciski ---- */
+  .btn {
+    @apply relative inline-flex items-center justify-center gap-2.5 overflow-hidden rounded-full px-7 py-3.5
+           font-display text-[0.95rem] font-semibold tracking-tight
+           transition-all duration-300 ease-smooth will-change-transform;
+  }
+
+  .btn-primary {
+    @apply btn bg-accent text-white shadow-glow hover:-translate-y-0.5 hover:bg-accent-deep
+           active:translate-y-0;
+  }
+
+  .btn-dark {
+    @apply btn bg-graphite-950 text-white hover:-translate-y-0.5 hover:bg-graphite-800;
+  }
+
+  /* Szklany przycisk na ciemnym tle (hero) */
+  .btn-glass {
+    @apply btn border border-white/25 bg-white/10 text-white backdrop-blur-md
+           hover:-translate-y-0.5 hover:border-white/40 hover:bg-white/20;
+  }
+
+  .btn-ghost {
+    @apply btn border border-graphite-200 bg-white text-graphite-900 hover:-translate-y-0.5
+           hover:border-graphite-300 hover:shadow-soft;
+  }
+
+  /* Polysk przesuwajacy sie po przycisku na hover */
+  .btn-shine::after {
+    content: '';
+    @apply pointer-events-none absolute inset-0 -translate-x-full opacity-0
+           transition-all duration-700 ease-smooth;
+    background: linear-gradient(
+      100deg,
+      transparent 20%,
+      rgba(255, 255, 255, 0.35) 50%,
+      transparent 80%
+    );
+  }
+
+  .btn-shine:hover::after {
+    @apply translate-x-full opacity-100;
+  }
+
+  /* ---- Etykieta sekcji ---- */
+  /* text-accent-ink: etykieta ma 12px bold, wiec liczy sie jako tekst maly (>=4.5) */
+  .eyebrow {
+    @apply inline-flex items-center gap-2 rounded-full border border-accent/25 bg-accent/[.07]
+           px-4 py-1.5 font-display text-xs font-bold uppercase tracking-[0.16em] text-accent-ink;
+  }
+
+  .eyebrow-dark {
+    @apply inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10
+           px-4 py-1.5 font-display text-xs font-bold uppercase tracking-[0.16em] text-white/90
+           backdrop-blur-md;
+  }
+
+  /* ---- Glassmorphism ---- */
+  .glass {
+    @apply border border-white/15 bg-white/10 backdrop-blur-xl backdrop-saturate-150;
+  }
+
+  .glass-light {
+    @apply border border-white/60 bg-white/70 backdrop-blur-xl backdrop-saturate-150;
+  }
+
+  /* ---- Karty ---- */
+  .card {
+    @apply relative overflow-hidden rounded-4xl border border-graphite-200/70 bg-white
+           transition-all duration-500 ease-smooth;
+  }
+
+  .card-hover {
+    @apply hover:-translate-y-2 hover:border-graphite-300/70 hover:shadow-lift;
+  }
+
+  /* ---- Sekcje ---- */
+  .section {
+    @apply py-24 md:py-32 lg:py-40;
+  }
+
+  .section-title {
+    @apply font-display text-[2rem] font-extrabold leading-[1.08] tracking-tightest
+           sm:text-5xl lg:text-[3.5rem];
+  }
+
+  .lead {
+    @apply text-lg leading-relaxed text-graphite-500 md:text-xl;
+  }
+
+  /* ---- Linki nawigacji z podkresleniem ---- */
+  .nav-link {
+    @apply relative py-2 font-display text-[0.9rem] font-semibold text-graphite-600
+           transition-colors duration-300 hover:text-graphite-950;
+  }
+
+  .nav-link::after {
+    content: '';
+    @apply absolute bottom-0 left-0 h-[2px] w-0 rounded-full bg-accent
+           transition-all duration-300 ease-smooth;
+  }
+
+  .nav-link:hover::after,
+  .nav-link[aria-current='true']::after {
+    @apply w-full;
+  }
+
+  .nav-link[aria-current='true'] {
+    @apply text-graphite-950;
+  }
+
+  /* ---- Pola formularza ----
+     Uwaga: klasa `peer` musi byc dodana bezposrednio w HTML (obok `field`),
+     poniewaz Tailwind nie pozwala na @apply dla wariantu `peer`. */
+  .field {
+    @apply w-full rounded-2xl border border-graphite-200 bg-graphite-50/60 px-4 pb-2.5 pt-7
+           font-sans text-[0.95rem] text-graphite-900 outline-none transition-all duration-300
+           placeholder:text-transparent
+           hover:border-graphite-300
+           focus:border-accent focus:bg-white focus:ring-4 focus:ring-accent/15;
+  }
+
+  /* Etykieta plywajaca */
+  .field-label {
+    @apply pointer-events-none absolute left-4 top-[1.15rem] origin-left font-display text-[0.95rem]
+           font-medium text-graphite-500 transition-all duration-200 ease-smooth
+           peer-placeholder-shown:top-[1.15rem] peer-placeholder-shown:scale-100
+           peer-focus:top-[0.55rem] peer-focus:scale-[0.78] peer-focus:text-accent-ink
+           peer-[:not(:placeholder-shown)]:top-[0.55rem] peer-[:not(:placeholder-shown)]:scale-[0.78];
+  }
+
+  .field-error {
+    @apply mt-1.5 flex items-center gap-1.5 pl-1 text-[0.8rem] font-medium text-red-600;
+  }
+
+  /* Stan bledu ustawiany przez JS (aria-invalid) */
+  .field[aria-invalid='true'] {
+    @apply border-red-400 bg-red-50/50 focus:border-red-500 focus:ring-red-500/15;
+  }
+}
+
+/* ==========================================================================
+   Warstwa UTILITIES – pomocnicze
+   ========================================================================== */
+@layer utilities {
+  .text-gradient {
+    @apply bg-gradient-to-br from-graphite-950 via-graphite-800 to-graphite-500
+           bg-clip-text text-transparent;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /* Tresc tylko dla czytnikow ekranu */
+  .sr-only-focusable:not(:focus):not(:focus-within) {
+    @apply sr-only;
+  }
+
+  /* Maska wygaszajaca krawedzie (marquee / logotypy) */
+  .mask-fade-x {
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent,
+      #000 8%,
+      #000 92%,
+      transparent
+    );
+    mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  }
+}

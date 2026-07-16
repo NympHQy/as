@@ -1,0 +1,18 @@
+# robots.txt — AS Adrian Stefanczyk
+# Po wgraniu na serwer podmien domene na docelowa.
+
+User-agent: *
+Allow: /
+
+# Katalogi deweloperskie nie powinny trafic do indeksu
+Disallow: /node_modules/
+Disallow: /tailwind.src.css
+
+# Blokada uciazliwych botow AI/SEO (opcjonalne — usun, jesli niepotrzebne)
+User-agent: AhrefsBot
+Crawl-delay: 10
+
+User-agent: SemrushBot
+Crawl-delay: 10
+
+Sitemap: https://as-stefanczyk.pl/sitemap.xml

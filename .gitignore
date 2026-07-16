@@ -1,0 +1,29 @@
+# Zaleznosci — 15 MB, odtwarzane przez `npm install`
+node_modules/
+
+# UWAGA: tailwind.css NIE jest ignorowany celowo.
+# To zbudowany plik CSS i musi trafic do repo, bo Vercel serwuje
+# projekt jako czysta statyke, bez kroku budowania.
+# Po kazdej zmianie w tailwind.src.css lub klas w index.html:
+#   npm run build   ->   i zacommituj tailwind.css
+
+# Systemowe
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Edytory
+.vscode/
+.idea/
+*.swp
+
+# Logi
+*.log
+npm-debug.log*
+
+# Lokalne zmienne srodowiskowe (gdyby doszedl backend formularza)
+.env
+.env.local
+
+# Vercel
+.vercel/
